@@ -1,0 +1,38 @@
+package com.marketplace.product.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+
+@Entity
+@Data
+public class ProductMerchantVariant {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    private Merchant merchant;
+
+    @ManyToOne
+    private ProductPoolVariant productPoolVariant;
+
+    @Column(precision = 10, scale = 2, columnDefinition = "DECIMAL(10,2)")
+    private BigDecimal originalPrice;
+
+    @Column(precision = 10, scale = 2, columnDefinition = "DECIMAL(10,2)")
+    private BigDecimal discountedPrice;
+
+    private Integer stockQuantity;
+
+    @CreationTimestamp
+    private OffsetDateTime createdAt;
+
+    @UpdateTimestamp
+    private OffsetDateTime updatedAt;
+}

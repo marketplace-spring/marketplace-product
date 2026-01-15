@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script>
+  let endpointUrl = '/api/v1/merchants/1/add-image';
+  var run = () => {
+    //</button><input type="file" id="file">
+    const imageInput = document.getElementById('file');
+
+    imageInput.addEventListener('change', async (event) => {
+      event.preventDefault(); // Formun varsayılan gönderilme davranışını engelle
+
+      // Seçilen dosyayı al
+      const selectedFile = imageInput.files[0];
+
+      if (!selectedFile) {
+        Console.log('Lütfen bir resim seçin.');
+        return;
+      }
+
+      // FormData nesnesi oluştur
+      const formData = new FormData();
+      formData.append('image', selectedFile)
+        const response = await fetch(endpointUrl, {
+          method: 'POST',
+          body: formData, // FormData'yı doğrudan body olarak gönderiyoruz
+          // Content-Type başlığını ayarlamaya gerek yok, fetch ve FormData otomatik olarak halleder
+        });
+    });
+  };
+</script>
+</body>
+</html>
